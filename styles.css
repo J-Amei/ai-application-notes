@@ -1253,6 +1253,57 @@ kbd {
   background: var(--module-color);
 }
 
+.module-live-link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  padding: 9px 10px;
+  border: 1px solid color-mix(in srgb, var(--module-color) 35%, var(--line));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--module-color) 7%, var(--surface-soft));
+  color: var(--ink-soft);
+  font-size: 7.5px;
+  text-decoration: none;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.module-live-link:hover {
+  border-color: var(--module-color);
+  background: color-mix(in srgb, var(--module-color) 12%, var(--surface-soft));
+  transform: translateY(-1px);
+}
+
+.module-live-link b {
+  color: var(--module-color);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+}
+
+.module-live-link .icon {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+}
+
+.live-pulse,
+.playable-pill i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px var(--cyan-soft), 0 0 12px var(--cyan);
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  50% { opacity: 0.45; transform: scale(0.82); }
+}
+
 .module-actions {
   display: flex;
   align-items: center;
@@ -1722,6 +1773,149 @@ kbd {
   box-shadow: 0 14px 30px rgba(36, 54, 91, .075);
 }
 
+.playable-case-note {
+  min-height: 320px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 133, 99, 0.16), transparent 13rem),
+    linear-gradient(155deg, rgba(255, 133, 99, 0.075), transparent 48%),
+    var(--surface);
+}
+
+.playable-case-note::before {
+  position: absolute;
+  top: 0;
+  right: 18%;
+  left: 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--orange), var(--cyan), transparent);
+  box-shadow: 0 0 14px var(--orange);
+  content: "";
+}
+
+.playable-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 3px 7px;
+  border: 1px solid rgba(67, 239, 207, 0.32);
+  border-radius: 999px;
+  background: rgba(67, 239, 207, 0.08);
+  color: var(--cyan);
+  font-size: 6.5px;
+  font-weight: 700;
+}
+
+.playable-pill i {
+  width: 4px;
+  height: 4px;
+  box-shadow: 0 0 0 2px var(--cyan-soft), 0 0 7px var(--cyan);
+}
+
+.playable-case-thumb {
+  position: relative;
+  display: grid;
+  height: 128px;
+  margin: 15px 0 2px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 133, 99, 0.24);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 16% 28%, rgba(255,255,255,.75) 0 1px, transparent 2px),
+    radial-gradient(circle at 79% 64%, rgba(255,255,255,.6) 0 1px, transparent 2px),
+    linear-gradient(145deg, #17324d, #1d5062 55%, #27988c);
+  place-items: center;
+}
+
+.playable-case-thumb::before,
+.playable-case-thumb::after {
+  position: absolute;
+  width: 220px;
+  height: 70px;
+  border: 1px solid rgba(238, 255, 248, 0.2);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-16deg);
+}
+
+.playable-case-thumb::before {
+  top: 9px;
+  left: -92px;
+}
+
+.playable-case-thumb::after {
+  right: -105px;
+  bottom: 2px;
+}
+
+.playable-case-thumb svg {
+  position: relative;
+  z-index: 2;
+  width: 64px;
+  height: 80px;
+  filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.25));
+  transform: rotate(4deg);
+}
+
+.thumb-tag {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 9px;
+  color: #d9ff70;
+  font-family: var(--font-mono);
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.thumb-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.playable-case-note h3 {
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+.playable-case-note .note-excerpt {
+  -webkit-line-clamp: 2;
+}
+
+.playable-case-footer {
+  flex-wrap: wrap;
+}
+
+.playable-case-footer .playable-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 133, 99, 0.42);
+  border-radius: 6px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.playable-case-footer .playable-card-action:hover {
+  border-color: var(--orange);
+  background: rgba(255, 133, 99, 0.2);
+}
+
+.playable-case-footer .playable-card-action .icon {
+  width: 10px;
+  height: 10px;
+}
+
 .note-card:hover {
   border-color: color-mix(in srgb, var(--note-color) 43%, var(--line));
   box-shadow: 0 20px 45px rgba(0,0,0,.24), 0 0 28px color-mix(in srgb, var(--note-color) 9%, transparent);
@@ -1921,6 +2115,55 @@ kbd {
 
 .list-layout .note-tags {
   display: none;
+}
+
+.list-layout .playable-case-note {
+  display: grid;
+  min-height: 172px;
+  grid-template-columns: 140px minmax(0, 1fr) 190px;
+  grid-template-areas:
+    "thumb meta actions"
+    "thumb title actions"
+    "thumb excerpt actions"
+    "thumb tags actions";
+  align-items: center;
+  gap: 18px;
+}
+
+.list-layout .playable-case-thumb {
+  height: 104px;
+  margin: 0;
+  grid-area: thumb;
+}
+
+.list-layout .playable-case-note .note-card-top {
+  grid-area: meta;
+}
+
+.list-layout .playable-case-note h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  -webkit-line-clamp: 1;
+  grid-area: title;
+}
+
+.list-layout .playable-case-note .note-excerpt {
+  -webkit-line-clamp: 2;
+  grid-area: excerpt;
+}
+
+.list-layout .playable-case-note .note-tags {
+  display: flex;
+  grid-area: tags;
+}
+
+.list-layout .playable-case-footer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  grid-area: actions;
+  align-content: center;
+  justify-content: flex-end;
 }
 
 .empty-state {
@@ -3318,6 +3561,16 @@ body.modal-open {
 
   .note-grid {
     grid-template-columns: 1fr;
+  }
+
+  .list-layout .playable-case-note {
+    display: flex;
+    min-height: 250px;
+  }
+
+  .list-layout .playable-case-thumb {
+    height: 105px;
+    margin: 13px 0 2px;
   }
 
   .note-card {

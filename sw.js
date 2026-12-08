@@ -1,9 +1,10 @@
-const CACHE_NAME = "ai-notes-shell-v3";
+const CACHE_NAME = "ai-notes-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./pixel-plane.html",
   "./manifest.webmanifest",
   "./assets/app-icon.svg"
 ];

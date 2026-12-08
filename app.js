@@ -373,11 +373,19 @@ git push -u origin feature/update-notes</code></pre>
   }
 
   let state = loadState();
-  const requestedView = new URLSearchParams(location.search).get("view");
+  const initialParams = new URLSearchParams(location.search);
+  const requestedView = initialParams.get("view");
+  const requestedModule = initialParams.get("module");
   let currentView = ["dashboard", "notes", "favorites"].includes(requestedView)
     ? requestedView
     : state.preferences.currentView || "dashboard";
-  let noteFilter = { query: "", module: "all", status: "all", sort: "updated", layout: "grid" };
+  let noteFilter = {
+    query: "",
+    module: ["ai", "github", "case"].includes(requestedModule) ? requestedModule : "all",
+    status: "all",
+    sort: "updated",
+    layout: "grid"
+  };
   let activeReaderId = null;
   let editingId = null;
   let currentEditorModule = "ai";
@@ -561,7 +569,7 @@ git push -u origin feature/update-notes</code></pre>
       weekday: "short"
     });
     Object.keys(MODULES).forEach((type) => {
-      const count = state.notes.filter((note) => note.module === type).length;
+      const count = moduleNoteCount(type);
       $$(`[data-module-count="${type}"]`).forEach((element) => {
         element.textContent = count;
       });
@@ -602,6 +610,38 @@ git push -u origin feature/update-notes</code></pre>
     `;
   }
 
+  function moduleNoteCount(type) {
+    return state.notes.filter((note) => note.module === type).length + (type === "case" ? 1 : 0);
+  }
+
+  function playableCaseCardHtml() {
+    return `
+      <article class="note-card playable-case-note" style="--note-color:#ff8563;--note-soft:rgba(255,133,99,.13)">
+        <div class="note-card-top">
+          ${moduleBadge("case")}
+          <span class="playable-pill"><i></i> 可玩案例</span>
+        </div>
+        <div class="playable-case-thumb" aria-hidden="true">
+          <span class="thumb-grid"></span>
+          <span class="thumb-tag">LIVE / 01</span>
+          <svg viewBox="0 0 96 120">
+            <path d="M44 2h8l4 12 7 7v31l20 12v11L63 67v18l13 9v7L48 95 20 101v-7l13-9V67L14 75V64l20-12V21l7-7L44 2Z" fill="#d9ff70" stroke="#17283a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M37 28h22v25H37z" fill="#ff7146" stroke="#17283a" stroke-width="4"/>
+            <path d="M37 39h22M48 5v19M34 77h8M54 77h8M39 86h18" fill="none" stroke="#17283a" stroke-width="4"/>
+          </svg>
+        </div>
+        <h3>像素航线：打开浏览器就能玩的飞机游戏</h3>
+        <p class="note-excerpt">移动、射击、计分与本机最高分都已接入。支持键盘和手机触屏，无需安装或登录。</p>
+        <div class="note-tags"><span class="note-tag">#Canvas</span><span class="note-tag">#JavaScript</span><span class="note-tag">#可玩作品</span></div>
+        <footer class="note-card-footer playable-case-footer">
+          <span>${svgIcon("bolt")}打开即玩</span>
+          <span>电脑 / 手机</span>
+          <a class="playable-card-action" href="./pixel-plane.html" target="_blank" rel="noopener">开始游戏 ${svgIcon("arrow")}</a>
+        </footer>
+      </article>
+    `;
+  }
+
   function sortNotes(notes) {
     return [...notes].sort((a, b) => {
       if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned);
@@ -621,13 +661,22 @@ git push -u origin feature/update-notes</code></pre>
         && (noteFilter.status === "all" || note.status === noteFilter.status);
     });
     const sorted = sortNotes(filtered);
+    const playableSearchText = "像素航线 飞机游戏 canvas javascript 可玩案例 实战案例 网页游戏";
+    const showPlayableCase = (noteFilter.module === "all" || noteFilter.module === "case")
+      && (noteFilter.status === "all" || noteFilter.status === "mastered")
+      && (!query || playableSearchText.includes(query));
+    const resultCount = sorted.length + (showPlayableCase ? 1 : 0);
     const grid = $("#noteGrid");
     grid.classList.toggle("list-layout", noteFilter.layout === "list");
-    grid.innerHTML = sorted.map(noteCardHtml).join("");
-    $("#notesEmpty").hidden = sorted.length > 0;
-    $("#notesResultText").textContent = `共 ${sorted.length} 篇笔记`;
+    grid.innerHTML = `${showPlayableCase ? playableCaseCardHtml() : ""}${sorted.map(noteCardHtml).join("")}`;
+    $("#notesEmpty").hidden = resultCount > 0;
+    $("#notesResultText").textContent = `共 ${resultCount} 篇笔记`;
     $("#clearFilters").hidden = !query && noteFilter.module === "all" && noteFilter.status === "all";
-    $("#moduleCountAll").textContent = state.notes.length;
+    $("#moduleCountAll").textContent = state.notes.length + 1;
+    $$("[data-module-count]").forEach((element) => {
+      const filterButton = element.closest("[data-module-filter]");
+      if (filterButton) element.textContent = moduleNoteCount(filterButton.dataset.moduleFilter);
+    });
     $$("[data-module-filter]").forEach((button) => {
       button.classList.toggle("is-active", button.dataset.moduleFilter === noteFilter.module);
     });
